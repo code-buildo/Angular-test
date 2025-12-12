@@ -1,0 +1,27 @@
+<div class="form-wrapper card form-card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <h3 class="mb-0">
+            Appointments
+        </h3>
+    </div>
+    <form cdkDropList (cdkDropListDropped)="drop($event)" [formGroup]="form" class="card-body form-body" >
+        <ng-container formArrayName="appointments">
+            <div cdkDrag *ngFor="let appointmentForm of appointmentsControls; let i = index" [formGroup]="appointmentForm" class="form-field">
+                <div class="drag-drop-placeholder" *cdkDragPlaceholder></div>
+                <mat-form-field class="date-field" appearance="fill">
+                    <mat-label>Choose a date</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="date" >
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                <mat-icon *ngIf="i === 0" class="empty-btn">delete_forever</mat-icon>
+                <mat-icon *ngIf="i > 0" (click)="deleteAppointment(i)" class="delete-btn">delete_forever</mat-icon>
+            </div>
+        </ng-container>
+    </form>
+    <div class="card-footer ms-auto me-5 d-flex flex-column flex-sm-row">
+        <button mat-raised-button (click)="createAppointment()" color="primary">Create New Appointment</button>
+    </div>
+</div>
+
+

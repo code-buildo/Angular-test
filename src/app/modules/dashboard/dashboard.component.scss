@@ -1,0 +1,73 @@
+.form-wrapper {
+  margin: auto;
+  width: 500px;
+
+  .form-body {
+    width: 500px;
+    max-width: 100%;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+    background: white;
+    border-radius: 4px;
+
+    .form-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: rgba(0, 0, 0, 0.87);
+      box-sizing: border-box;
+      background: white;
+      font-size: 14px;
+      cursor: move;
+
+      &:last-child {
+        border: none;
+      }
+
+      &:not(.cdk-drag-placeholder) {
+        transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+      }
+
+      .date-field {
+        flex: 1;
+      }
+
+      mat-icon {
+        padding-bottom: 40px;
+      }
+    }
+  }
+
+  .delete-btn {
+    cursor: pointer;
+  }
+
+  .empty-btn {
+    color: transparent;
+  }
+}
+
+.drag-drop-placeholder {
+  background: #ccc;
+  border: dotted 3px #999;
+  min-height: 72px;
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+::ng-deep {
+  .cdk-drag-preview {
+    box-sizing: border-box;
+    border-radius: 4px;
+    box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  }
+
+  .cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+}

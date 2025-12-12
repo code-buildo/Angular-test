@@ -1,0 +1,17 @@
+.header-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+a.title {
+  text-decoration: none;
+}
+
+.action-button {
+  margin-left: -0.35rem;
+  margin-right: 0.35rem;
+}
